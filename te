@@ -1,0 +1,261 @@
+from turtle import *
+import random
+drawingTurtle = Turtle()
+colormode(255)
+
+tracer(2)
+
+
+def goToRandom(centerX,centerY,W,H):
+  ##ahmed
+    t.penup()
+    
+    #  x bounds
+    X = centerX -W/2
+    X2 = centerX + W/2
+
+    # y bounds
+    Y = centerY - H/2
+    Y2= centerY + H/2
+
+
+    randomX = randint(X,X2)
+
+    randomY = randint(Y,Y2)
+
+
+    t.goto(randomX,randomY)
+    t.pendown()
+
+
+
+def isValidNumber(number): 
+  ##ahmed
+  
+
+  if int(number) >= 1 and int(number) <= 3:
+    return True
+  else:
+    print("INVALID NUMBER")
+    return False
+  
+
+
+
+
+
+
+
+def cloud(myTurtle,size,color):
+    #by Kahari
+    #5pts
+    t = myTurtle
+
+    t.down()
+    ogPos = t.pos()
+    fill = color
+    t.color(fill)
+    t.fillcolor(fill)
+    t.begin_fill()
+    t.setheading(5)
+    t.fd(size)
+    for i in range(9):
+        t.fd(size)
+        t.left(10)
+    
+    for i in range(18):
+        t.fd(size)
+        t.left(10)
+        
+    t.left(180)
+    for i in range(18):
+        t.fd(size)
+        t.left(10)
+        
+    t.left(180)
+    for i in range(18):
+        t.fd(size)
+        t.left(10)
+       
+    for i in range(9):
+        t.fd(size)
+        t.left(10)
+        
+    t.goto(ogPos)
+    t.end_fill()
+    t.up()
+
+def halfCircle(myTurtle,size):
+    #by Kahari
+    #0pts
+    t = myTurtle
+    t.ht()
+    ogPos = t.pos()
+    
+    t.down()
+    t.fillcolor("light blue")
+    t.begin_fill()
+    t.left(90)
+    t.fd(size)
+    for i in range(18):
+        t.right(10)
+        t.fd(size)
+    t.right(90)
+    t.goto(ogPos)
+    t.end_fill()
+    t.up()
+
+def ufo(myTurtle,size,color):
+    #by Kahari
+    #13pts
+    size = size/2
+
+    t = myTurtle
+    t.ht()
+    ogPos = t.pos()
+    t.up()
+    t.back(size*45)
+
+    t.down()
+    t.fillcolor(color)
+    t.begin_fill()
+    t.left(45)
+    for i in range(90):
+        t.fd(size)
+        t.right(1)
+
+    t.right(90)
+
+    for i in range(90):
+        t.fd(size)
+        t.right(1)
+    t.end_fill()
+    t.up()
+    t.goto(ogPos)
+    t.setheading(0)
+    t.left(90)
+    t.fd(size*13)
+    t.right(90)
+    t.back(size*25)
+    t.down()
+    halfCircle(t,size*3.5)
+    t.up()
+
+def drawArch(radius, smallerHeading, largerHeading, color):
+    # By: Lucy
+    # 13pts
+    drawingTurtle.color(color)
+    drawingTurtle.penup()
+    drawingTurtle.setheading(smallerHeading)
+    drawingTurtle.forward(radius)
+    drawingTurtle.left(90)
+    drawingTurtle.pendown()
+    for i in range(largerHeading - smallerHeading):
+        drawingTurtle.forward(1)
+        drawingTurtle.left(1)
+
+# [ By: Lucy
+# 13pts
+def randomRed():
+    redValue = random.randint(25,255)
+    color = (redValue, 0, 0)
+    return color
+def randomOrange():
+    values = random.randint(150,200)
+    color = (255, values, 0)
+    return color
+def randomYellow():
+    values = random.randint(200,255)
+    color = (values, values, 0)
+    return color
+def randomGreen():
+    greenVal = random.randint(25,255)
+    color = (0, greenVal, 0)
+    return color
+def randomBlue():
+    blueVal = random.randint(25,255)
+    color = (0, 0, blueVal)
+    return color
+def randomPurple():
+    values = random.randint(150,255)
+    color = (values, 0, values)
+    return color
+# End of Six Colors ]
+
+def Balloon(color):
+    # By: Lucy
+    # 5pts
+    drawingTurtle.setheading(90)
+    drawingTurtle.forward(50)
+    drawingTurtle.setheading(0)
+    drawingTurtle.fillcolor(color)
+    drawingTurtle.begin_fill()
+    drawingTurtle.circle(40)
+    drawingTurtle.end_fill()
+
+
+def Flower(petalColor, centerColor):
+    # By: Lucy
+    # 8pts
+    x = drawingTurtle.xcor
+    y = drawingTurtle.ycor
+    drawingTurtle.fillcolor(petalColor)
+    def circle(size, d, f):
+        for i in range(f):
+            drawingTurtle.forward(size)
+            if d == 1:
+                drawingTurtle.right(1)
+            elif d == 2:
+                drawingTurtle.left(1)
+    drawingTurtle.begin_fill()
+    circle(0.5, 2, 270)
+    drawingTurtle.setheading(90)
+    circle(0.5, 2, 270)
+    drawingTurtle.setheading(180)
+    circle(0.5, 2, 270)
+    drawingTurtle.setheading(270)
+    circle(0.5, 2, 270)
+    drawingTurtle.end_fill()
+    drawingTurtle.setheading(90)
+    drawingTurtle.fillcolor(centerColor)
+    drawingTurtle.begin_fill()
+    circle(0.5, 2, 360)
+    drawingTurtle.end_fill()
+    drawingTurtle.setheading(270)
+    circle(0.5, 1, 90)
+    drawingTurtle.setheading(270)
+    drawingTurtle.forward(100)
+
+def DrawCircle(x,y, size):
+  #by Zoe
+  #13 pts
+  t.setheading(0)
+  t.penup()
+  t.goto(x,y)
+  t.pendown()
+  for i in range(360):
+    t.forward(size)
+    t.right(1)
+
+def tester():
+  #by Jibrail
+  t = myturtle
+  goToRandom(100, 200, 50, 50)
+  cloud(t, 5, "lightgray")
+  t.penup()
+  t.goto(-200, 0)
+  halfCircle(t, 5)
+  goToRandom(t, 100, 100, 100, 100)
+  ufo(t, 10, "grey")
+  drawArch(100, 0, 180, "red")  
+  GotoRandom(t, -150, -100, 50, 50)
+  Balloon(randomRed())
+  GotoRandom(t, 100, -100, 50, 50)
+  Flower(randomBlue(), randomGreen())
+  DrawCircle(0,0, 1)
+
+
+
+tester()
+
+mainloop()
